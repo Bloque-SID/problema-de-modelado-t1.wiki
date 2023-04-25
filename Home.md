@@ -110,7 +110,7 @@ Antes de los prompts, se ingresó al chat el contenido del csv de marcas.
 
 > Considera los campos de la entidad producto : product_id int,  brand_id int,  name varchar(40),  price float, description varchar(120). Genera 20 ejemplos en formato csv separado por ;. el campo brand_id debe coincidir con alguna de las marcas del archivo de arriba, el nombre del producto debe corresponder a su marca real y estar relacionado correctamente con la brand_id. Asegúrate de poner entre comillas simples a las cadenas de texto.
 
-> Continúa, evita repetir productos y recuerda que debes seguir generando en inglés (x3)
+> Continúa, evita repetir productos y recuerda que debes seguir generando en inglés (prompt realizado 3 veces)
 
 #### Customer
 
