@@ -1,3 +1,158 @@
+
+## Descripción del ejemplo empleado
+
+El ejemplo que proponemos es una base de datos para una tienda en línea que vende productos electrónicos, incluyendo teléfonos móviles, laptops y televisores.
+
+### Entidades fundamentales:
+
+Estas entidades son fundamentales porque representan conceptos clave en el modelo de datos, sus atributos son necesarios para describir y almacenar información sobre la tienda en línea. Estas entidades son fuertes.
+
+#### Producto
+
+ID (número entero)
+Nombre (cadena)
+Precio (número decimal)
+Descripción (cadena)
+
+#### Marca
+
+ID (número entero)
+Nombre (cadena)
+País de origen (cadena)
+
+#### Cliente
+
+ID (número entero)
+Nombre (cadena)
+Correo electrónico (cadena)
+Contraseña (cadena)
+
+#### Factura
+ID (número entero)
+Total de compra (número decimal)
+Fecha de facturación (fecha)
+
+### Entidades débiles
+
+Estas entidades son débiles porque no tienen existencia propia y dependen de otra entidad para existir. 
+
+#### Unidad de Producto:
+ID (número entero)
+Estado (Cadena)
+Localización (Cadena)
+
+#### Comentarios:
+
+ID (número entero)
+Contenido(cadena)
+Calificación (número entero del 1 al 5)
+
+### Entidad secundaria
+
+Esta entidad es secundaria porque está relacionada con otra entidad principal, pero no tiene un significado independiente en la base de datos.
+
+#### Pedido
+
+ID (número entero)
+Fecha de pedido (fecha)
+Estado de pedido (cadena)
+Cantidad (Entero)
+
+## Prompts chatgpt
+
+El primer prompt para generar el ejemplo a implementar. No se usó completamente la respuesta de este, sino que se realizaron ajustes para cumplir completamente las condiciones del enunciado.
+
+> Proponga un ejemplo o caso de estudio a partir del cual se debe diseñar una base de datos. Su ejemplo debe cumplir con las siguientes características:
+El ejemplo contiene al menos tres entidades fundamentales, cada entidad con al menos tres atributos. Los atributos de las entidades deben representar valores que pueden ser números, cadenas, fechas o conjuntos de valores.
+El ejemplo contiene al menos una entidad débil.
+El ejemplo contiene al menos una entidad secundaria.
+El ejemplo contiene al menos dos relaciones binarias, una relación con grado tres o mayor, y al menos una relación con atributos.
+En el conjunto de relaciones, el ejemplo contiene al menos una relación con cardinalidad 1..1,  al menos una relación con cardinalidad N..N y al menos una relación con cardinalidad 1..N
+El ejemplo muestra la participación de las entidades en una relación. 
+
+Para generar los inserts se usaron varios prompts que producían archivos csv. Luego, usando el siguiente snippet se conviertieron en las instrucciones insert de sql.
+
+````
+String table = "Product_Purchase";
+        BufferedReader in = new BufferedReader(new FileReader(new File(table + ".csv")));
+        String input;
+        String[] fields = in.readLine().split(";");
+        String parsedFields = "";
+        for (int i=0; i<fields.length; i++) {
+            if (i!=0) {
+                parsedFields+=",";
+            }
+            parsedFields+=fields[i];
+        }
+        while ((input = in.readLine())!=null) {
+            String[] l = input.split(";");
+            String out = "INSERT INTO " + table + "(" + parsedFields + ") VALUES (";
+            for (int i=0; i<l.length; i++) {
+                if (i!=0) {
+                    out+=",";
+                }
+                out+=l[i];
+            }
+            out +=");";
+            System.out.println(out);
+        }
+````
+
+En algunos prompts se solicitó una parte de la información y se empleó el prompt "continúa" para que chatgpt repitiera el proceso anterior. Esto fue necesario debido a que tras cierta cantidad de líneas la respuesta quedaba incompleta o se desviaba de lo requerido. La anterior también es la razón por la que optamos por solicitar el contenido de cada fila y no la instrucción insert completa. A continuación, los prompts empleados para cada entidad.
+
+#### Brand
+
+> Considera los campos de la entidad "Marca":  brand_id int,  name varchar(20),   origin_country varchar(20). Genera 50 ejemplos de marcas de productos tecnológicos. Escribe los ejemplos en formato csv separado por ;. Procura que los campos que corresponden a cadenas de texto se encuentren entre comillas simples. 
+
+#### Product
+
+Antes de los prompts, se ingresó al chat el contenido del csv de marcas.
+
+> Considera los campos de la entidad producto : product_id int,  brand_id int,  name varchar(40),  price float, description varchar(120). Genera 20 ejemplos en formato csv separado por ;. el campo brand_id debe coincidir con alguna de las marcas del archivo de arriba, el nombre del producto debe corresponder a su marca real y estar relacionado correctamente con la brand_id. Asegúrate de poner entre comillas simples a las cadenas de texto.
+
+> Continúa, evita repetir productos y recuerda que debes seguir generando en inglés (x3)
+
+#### Customer
+
+> Considera los campos de la entidad cliente:  customer_id int,  name varchar(20),  email varchar(40), password varchar(20).  Genera 25 ejemplos en formato csv separado por ;. Recuerda poner entre comillas simples a las cadenas de texto (las contraseñas también son cadenas de texto). Utiliza contraseñas medianamente seguras
+
+> Genera otros 25 de la misma manera. Empieza con la id 26.
+
+#### Bill
+
+> Considera los campos de la entidad factura: bill_id int,  total_price float, billing_date date, .  Genera 25 ejemplos en formato csv separado por ;. Recuerda poner entre comillas simples a las cadenas de texto . Asegúrate de que el campo billing_date corresponda a una fecha de este año o el pasado y tenga formato AAAA-MM-DD (A es año, M es mes, D es día),  Este campo debe mostrarse de una manera especial, Cada fecha debe estar precedida por la palabra DATE y luego un espacio
+
+> Continúa
+
+#### ProductEntity
+
+> Considera los campos de la entidad product_entity:  product_unit_id int, product_id int, status varchar(10), location varchar(20).  Genera 25 ejemplos en formato csv separado por ;. Recuerda poner entre comillas simples a las cadenas de texto. el campo product_id debe estar entre 1 y 50. El campo status puede tener como valor a la cadena de texto available o sold (pon este valor con comillas simples). Si el status es 'available' el campo location debe ser 'Warehouse x hall y' en donde x, y son cualquier número entero. Si el status es 'sold' el campo location debe ser 'n/a'.
+
+> Continúa
+
+#### Review
+
+Antes de los prompts, se ingresó al chat el contenido del csv de productos.
+
+
+> Considera los campos de la entidad reseña: review_id int, product_id int, score int, content varchar(120).  Genera 25 ejemplos en formato csv separado por ;. Recuerda poner entre comillas simples a las cadenas de texto. El product_id debe estar entre 1 y 50. Para el campo content genera un comentario de máximo 120 caracteres que corresponda a una reseña del producto que coincida con dicha id en la información que te acabo de proporcinar.
+
+> Continúa
+
+#### Purchase
+
+Antes de los prompts, se ingresó al chat el contenido del csv de facturas.
+
+> Considera los campos de la entidad compra: purchase_id int, customer_id int, bill_id int, order_date date, status varchar(10). Genera 25 ejemplos en formato csv separado por ;. Recuerda poner entre comillas simples a las cadenas de texto. El customer_id debe estar entre 1 y 50. Para el campo bill_id toma un número del 1 al 50. Para el campo order_date pon el mismo valor que haya en el campo billing_date de la factura que tenga la bill_id que elegiste. Recuerda que cada fecha debe estar precedida por la cadena DATE y un espacio. El valor del campo status debe ser 'finished' o 'not finished' (no olvides las comillas).
+
+> Continúa
+
+#### Tabla pivote (Product - Purchas)
+
+> Considera los campos de la entidad product_purchase: amount int, bill_id int, product_id int. Genera 50 ejemplos en formato csv separado por ;.Los campos bill_id y product_id deben estar entre 1 y 50. El campo amount no puede ser 0 ni negativo, idealmente no debería superar al 10.
+
+
+
 ## Diagrama del Modelo Lógico
 
 ![Logical](https://user-images.githubusercontent.com/93722444/234407203-cdc529cd-110a-4d84-bacd-5e3a8e1f242a.png)
