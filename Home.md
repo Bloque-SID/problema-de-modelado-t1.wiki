@@ -165,14 +165,15 @@ Antes de los prompts, se ingresó al chat el contenido del csv de facturas.
 
 ## Diagrama del Modelo Lógico
 
-![Logical](https://user-images.githubusercontent.com/93722444/234407203-cdc529cd-110a-4d84-bacd-5e3a8e1f242a.png)
+![Logical](https://user-images.githubusercontent.com/93722444/234428482-9c3d527f-2084-49aa-9413-016a037bbede.png)
 
 ## Diagrama del Modelo Relacional
 
-![Relational](https://user-images.githubusercontent.com/93722444/234407396-74d32f7e-c25d-4325-82e8-a6d62ce1d265.png)
+![Relational](https://user-images.githubusercontent.com/93722444/234428511-c6578775-0478-48f6-bb04-c220cf3a13ac.png)
 
 ### Archivo DataModeler
-[Datamodeler_T1.zip](https://github.com/Bloque-SID/problema-de-modelado-t1/files/11326985/Datamodeler_T1.zip)
+
+[Datamodeler_T1.zip](https://github.com/Bloque-SID/problema-de-modelado-t1/files/11327520/Datamodeler_T1.zip)
 
 ## Diagrama de Chen
 ![Diagrama de Chen](https://github.com/Bloque-SID/problema-de-modelado-t1/blob/main/Diagrama%20de%20Chen/Diagrama%20de%20Chen.png)
