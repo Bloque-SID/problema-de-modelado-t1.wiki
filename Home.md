@@ -8,3 +8,6 @@
 
 ### Archivo DataModeler
 [Datamodeler_T1.zip](https://github.com/Bloque-SID/problema-de-modelado-t1/files/11326985/Datamodeler_T1.zip)
+
+### Archivo DataModeler
+[Diagrama de Chen](https://github.com/Bloque-SID/problema-de-modelado-t1/files/11326985/Datamodeler_T1.zip)
