@@ -230,9 +230,9 @@ https://drive.google.com/file/d/1MOsKgSGRnylpj1SBKw6lXhvliJvMlb-Y/view?usp=shari
 |1001|100000|15/10/2022|
 |1002|150000|12/10/2022|
 
-###Paso 2
+### Paso 2
 
-####ProductUnit
+#### ProductUnit
 
 |id |status |location|product_id|
 |:----|:----|:----|:----|
@@ -242,7 +242,7 @@ https://drive.google.com/file/d/1MOsKgSGRnylpj1SBKw6lXhvliJvMlb-Y/view?usp=shari
 |2|sold|n/a|1002|
 |2|sold|n/a|1002|
 
-####Review
+#### Review
 
 |id|score|content|product_id|
 |:----|:----|:----|:----|
