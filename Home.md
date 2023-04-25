@@ -167,6 +167,10 @@ Antes de los prompts, se ingresó al chat el contenido del csv de facturas.
 ## Diagrama de Chen
 ![Diagrama de Chen](https://github.com/Bloque-SID/problema-de-modelado-t1/blob/main/Diagrama%20de%20Chen/Diagrama%20de%20Chen.png)
 
+###Link
+
+https://drive.google.com/file/d/1MOsKgSGRnylpj1SBKw6lXhvliJvMlb-Y/view?usp=sharing
+
 ## Transformación paso a paso 
 ### Paso 1
 
