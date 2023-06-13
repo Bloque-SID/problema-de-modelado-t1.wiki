@@ -263,8 +263,8 @@ https://drive.google.com/file/d/1MOsKgSGRnylpj1SBKw6lXhvliJvMlb-Y/view?usp=shari
 
 ### Paso 4 
 
-#### ProductUnit
-
+#### ProductUnit 
+**avillota: Esto está repetido, ya se definió en el punto 2**
 |id |status |location|product_id|
 |:----|:----|:----|:----|
 |1|sold|n/a|1001|
