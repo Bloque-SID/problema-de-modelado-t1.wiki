@@ -282,7 +282,7 @@ https://drive.google.com/file/d/1MOsKgSGRnylpj1SBKw6lXhvliJvMlb-Y/view?usp=shari
 |1004|MacBook Pro M1|4000| Procesador Apple M1, 16GB RAM, 1TB SSD, pantalla Retina de 16 pulgadas, Touch Bar y Touch ID.|7|
 
 #### Review
-
+**avillota: Esto también está repetido, ya se definió en el punto 2**
 |id|score|content|product_id|
 |:----|:----|:----|:----|
 |1|1|Muy malo|1001|
