@@ -3,7 +3,7 @@
 
 El ejemplo que proponemos es una base de datos para una tienda en línea que vende productos electrónicos, incluyendo teléfonos móviles, laptops y televisores. Este ejemplo es originalmente un resultado de un prompt a chatgpt, aunque se realizaron algunas modificaciones.
 
-La entidad Product representa a una clase de producto electrónico). Esta puede estar relacionada con más de una ProductUnit, entidad que representa una unidad específica de Product. Por ejemplo, se tiene El product 'Google Pixel' y esta está relacionada con varias entidades que representan unidades físicas de ese celular disponibles para la venta y ubicadas en lugares que pueden ser diferentes.
+La entidad Product representa a una clase de producto electrónico. Esta puede estar relacionada con más de una ProductUnit, entidad que representa una unidad específica de Product. Por ejemplo, se tiene El product 'Google Pixel' y esta está relacionada con varias entidades que representan unidades físicas de ese celular disponibles para la venta y ubicadas en lugares que pueden ser diferentes.
 
 Cada Product está asociada a una Brand, que representa su marca o fabricante. Por lo anterior, una Brand puede estar relacionada con más de un Product, mientras que un Product sólo pertenece a una Brand.
 
